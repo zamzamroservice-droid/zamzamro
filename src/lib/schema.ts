@@ -2,6 +2,7 @@
 import { business, SITE_URL } from '../data/business.ts';
 import { fullName, productPath, type Product } from '../data/products.ts';
 import type { Faq } from '../data/faqs.ts';
+import { landings, type Landing } from '../data/landing.ts';
 
 const abs = (path: string) => `${SITE_URL}${path}`;
 const BUSINESS_ID = abs('/#business');
@@ -46,6 +47,13 @@ export function localBusiness() {
       ? business.serviceAreas.map((name) => ({ '@type': 'Place', name }))
       : { '@type': 'City', name: 'Erode' },
     brand: business.brands.map((name) => ({ '@type': 'Brand', name })),
+    knowsAbout: landings.map((l) => l.h1.replace(/ in Erode$/, '')),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Water purification products and services',
+      itemListElement: landings.map((l) => ({ '@type': 'OfferCatalog', name: l.label, url: abs(l.path) })),
+    },
+    ...(business.profiles.length ? { sameAs: business.profiles } : {}),
     ...(business.email ? { email: business.email } : {}),
   };
 }
@@ -100,10 +108,24 @@ export function serviceSchemas() {
   }));
 }
 
-export function faqPage(list: Faq[]) {
+export function faqPage(list: Pick<Faq, 'q' | 'a'>[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+/** A landing page's own Service markup — provider, place and catalogue link only, no invented offers. */
+export function landingService(l: Landing) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: l.h1,
+    serviceType: l.h1.replace(/ in Erode$/, ''),
+    description: l.description,
+    url: abs(l.path),
+    provider: { '@id': BUSINESS_ID },
+    areaServed: { '@type': 'City', name: 'Erode' },
   };
 }

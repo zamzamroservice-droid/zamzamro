@@ -36,6 +36,11 @@ export const business = {
    * (the address on the business card), never a list we cannot verify.
    */
   serviceAreas: [] as string[],
+  /**
+   * CONFIRM: public profile URLs for the same business — Google Business Profile share link,
+   * Facebook, Instagram, Justdial, IndiaMART. Added to the LocalBusiness `sameAs` once filled in.
+   */
+  profiles: [] as string[],
   mapsQuery: 'Zam Zam Pure Water System, 125/2 Jeevanandham Street, Poondurai Road, Erode 638002',
   timeZone: 'Asia/Kolkata',
   /** Product lines named on the supplied creatives. */

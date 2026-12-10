@@ -13,6 +13,7 @@ import { categoryLabel, fullName, ptext, specText, titleName, getProduct, produc
 import { business, telLink } from '../data/business';
 import { messages, whatsappLink } from '../lib/whatsapp';
 import { breadcrumb, productSchema } from '../lib/schema';
+import { landingForCategory } from '../data/landing';
 import { bookPath } from '../components/layout/nav';
 import { useLang } from '../i18n/LanguageProvider';
 
@@ -66,7 +67,14 @@ export default function ProductDetail() {
             <div>
               <p className="text-[0.68rem] font-medium tracking-[0.26em] text-gold-deep uppercase">
                 {product.brand}
-                {product.series && ` · ${product.series}`} · {categoryLabel(product.category, lang)}
+                {product.series && ` · ${product.series}`} ·{' '}
+                {landingForCategory(product.category) ? (
+                  <Link to={landingForCategory(product.category)!.path} className="underline-offset-2 hover:underline">
+                    {categoryLabel(product.category, lang)}
+                  </Link>
+                ) : (
+                  categoryLabel(product.category, lang)
+                )}
               </p>
               <h1 className="mt-2 text-[2.5rem] sm:text-[3.2rem]">{name}</h1>
               <p className="mt-1 font-display text-[1.3rem] text-gold-deep italic">{txt.short}</p>

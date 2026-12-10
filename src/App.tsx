@@ -10,6 +10,7 @@ import ClickFeedback from './components/layout/ClickFeedback';
 import Home from './pages/Home';
 import { initSmoothScroll, scrollToElement, scrollToTop } from './lib/scroll';
 import { EASE } from './lib/motion';
+import { landings } from './data/landing';
 
 const Products = lazy(() => import('./pages/Products'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
@@ -20,6 +21,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const FAQ = lazy(() => import('./pages/FAQ'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Landing = lazy(() => import('./pages/Landing'));
 
 export default function App() {
   const location = useLocation();
@@ -71,6 +73,9 @@ export default function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/privacy" element={<Privacy />} />
+              {landings.map((l) => (
+                <Route key={l.path} path={l.path} element={<Landing page={l} />} />
+              ))}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

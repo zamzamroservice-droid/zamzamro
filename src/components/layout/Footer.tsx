@@ -5,7 +5,7 @@ import WhatsAppIcon from '../ui/WhatsAppIcon';
 import { navItems } from './nav';
 import { business, fullAddress, fullAddressTa, mapsLink, telLink } from '../../data/business';
 import { useLang } from '../../i18n/LanguageProvider';
-import { services, stext } from '../../data/services';
+import { landings, ltext } from '../../data/landing';
 import { messages, whatsappLink } from '../../lib/whatsapp';
 
 export default function Footer() {
@@ -38,10 +38,10 @@ export default function Footer() {
         <div>
           <h2 className="font-sans text-[0.68rem] font-medium tracking-[0.3em] text-gold uppercase">{t('ft.services')}</h2>
           <ul className="mt-4 space-y-2 text-[0.9rem]">
-            {services.slice(0, 7).map((s) => (
-              <li key={s.id}>
-                <Link to={`/services#${s.id}`} className="transition-colors hover:text-white">
-                  {stext(s, lang).name}
+            {landings.map((l) => (
+              <li key={l.path}>
+                <Link to={l.path} className="transition-colors hover:text-white">
+                  {ltext(l, lang).label}
                 </Link>
               </li>
             ))}

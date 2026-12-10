@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Search, X } from 'lucide-react';
 import Seo from '../components/ui/Seo';
@@ -10,6 +10,7 @@ import { routeMeta } from '../data/seo';
 import { brands, categories, categoryLabel, fullName, products, type CategoryId, type Product } from '../data/products';
 import { breadcrumb, itemList } from '../lib/schema';
 import { EASE } from '../lib/motion';
+import { landingForCategory, ltext } from '../data/landing';
 import { useLang } from '../i18n/LanguageProvider';
 
 const matchesQuery = (p: Product, q: string) => {
@@ -156,6 +157,11 @@ export default function Products() {
               )}
             </div>
 
+            {category && landingForCategory(category) && (
+              <Link to={landingForCategory(category)!.path} className="mt-3 inline-block text-[0.86rem] text-ocean underline-offset-2 hover:underline">
+                {ltext(landingForCategory(category)!, lang).label} →
+              </Link>
+            )}
             {results.length ? (
               <motion.ul layout className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 <AnimatePresence mode="popLayout">
